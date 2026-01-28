@@ -1,0 +1,29 @@
+version: '3'
+
+services:
+  wpp-gastos:
+    build: .
+    container_name: wpp-gastos
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./ml:/app/ml
+      - ./logs:/app/logs
+
+  # Nuevo servicio de Ngrok
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok-tunnel
+    command:
+      - "http"
+      - "wpp-gastos:3000"
+    env_file:
+      - .env
+    ports:
+      - "4040:4040" # Interfaz web de ngrok para ver peticiones
+    depends_on:
+      - wpp-gastos

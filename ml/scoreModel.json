@@ -1,0 +1,14 @@
+{
+  "super|supermercado|gasto": {
+    "ok": 2.9404,
+    "fail": 0
+  },
+  "supermercado|supermercado|gasto": {
+    "ok": 1,
+    "fail": 0
+  },
+  "uber|transporte|gasto": {
+    "ok": 1,
+    "fail": 0
+  }
+}
